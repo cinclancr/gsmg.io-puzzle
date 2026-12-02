@@ -31,7 +31,7 @@ resumen en `resultados/k_sweep_v3_resumen.json`):
 | Stream (CFB/OFB/CTR) | 0 | — | — | — | 0 ✓ |
 | **Combinada (EVP+PBKDF2)** | **6.383** | **6.362** | **20** | **1** | **6.383 ✓** |
 
-**Corrección:** la frase mezló el total de la batería EVP (6.129) con la
+**Corrección:** la frase mezcló el total de la batería EVP (6.129) con la
 distribución combinada EVP+PBKDF2 (que suma 6.383). Lecturas correctas:
 - EVP solo: **6.129 = 6.109 pad-1 + 19 pad-2 + 1 pad-16**;
 - distribución completa: **6.383 = 6.362 pad-1 + 20 pad-2 + 1 pad-16**
