@@ -3,6 +3,36 @@
 Formato: entradas más recientes arriba. «Sesión» = jornada de investigación con
 entregables verificados; los negativos también se registran (disciplina del proyecto).
 
+## 2026-12-02
+
+- **Errata E5 de la auditoría L:** `H3_INFORME.md` §6 citaba la negativa de H3 como
+  «N64», ID que pertenece a la sesión F (misma clase de colisión que E4). La negativa
+  de H3 (extracción prima del plaintext de fase 3.2 en cuadrícula 14×173, 16 variantes,
+  0 coincidencias exactas/parciales contra payload60/dbbi/faed) queda registrada como
+  **N80** en el libro mayor (52 filas, N17–N80). `AUDITORIA_L_ERRATA.md` actualizado
+  (E1–E5, con evidencia reproducible); la nota de consolidación de
+  `AUDITORIA_CRITICA.md` enumera ahora las cinco erratas — el cuerpo del documento se
+  preserva sin reescribir, conforme a la política declarada.
+- **Intake del pack de fuentes SalPhaseIon (2026-12-01):** 52/52 archivos verificados
+  contra el manifest SHA256 del pack; 11 insumos canónicos integrados en `datos/`
+  (plaintext Bifid 570, monólogo del Arquitecto 1539, bloques M104/M63/M29/M40,
+  VIC 149 dígitos + 91 letras, tres contenedores AES en Base64); diff contra el corpus
+  local: **13/13 insumos canónicos coinciden byte a byte** (cero deriva entre líneas de
+  investigación); guía operativa, inventario de materiales nuevos (experiments/poster/
+  reports del 2026-11-24) y evaluación de conflictos documentados en
+  `docs/SALPH_HANDOFF_20261201.md` (candidato de 69 chars y XOR de siete tokens siguen
+  SIN autenticar; z es parte del Base64; VIC sin tablero recuperado; conflicto del
+  mantenedor 13-11-2026 vs checkpoint Cuevabit 2025-08-09 evaluado — clasificaciones
+  sin cambios). El puzzle sigue SIN RESOLVER.
+- **CI:** workflow de verificación añadido (`.github/workflows/ci.yml`: hashes
+  anclados + consistencia del libro mayor, sin escaneos cripto);
+  `scripts/verifica_hashes.py` extendido a los 13 artefactos de `datos/` (2 hex + 11
+  nuevos). README actualizado (rango del libro mayor N17–N80, H3 = 16 variantes).
+- Nota de proceso: el commit e719b42 citaba el libro mayor y este CHANGELOG sin
+  incluirlos; se subsana en este commit (los archivos llegan aquí). Nota de nombre: el
+  nombre canónico del repositorio es `gsmg.io-puzzle`; la entrada del 2026-11-23 lo
+  citaba con errata tipográfica («gsgm»). GitHub redirige ambas formas.
+
 ## 2026-11-23
 
 - **Repositorio** inicial de consolidación (`cinclancr/gsgm.io-puzzle`): estructura,
