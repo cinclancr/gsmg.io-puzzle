@@ -6,10 +6,14 @@ cada descifrado desde el ciphertext original con documentación completa,
 verificar las inconsistencias de la sesión K, inventariar los sobres, y ejecutar
 hipótesis nuevas solo con prueba objetiva. Ninguna clave se reclama.
 
-> NOTA DE CONSOLIDACIÓN (2026-11-23): este documento se preserva TAL COMO fue emitido en la
-> sesión L. Sus erratas verificables (§3.2 longitud de la preimagen; §3.3 distribución del
-> barrido v3 y alcance por sobre) se corrigen en `AUDITORIA_L_ERRATA.md` con evidencia
-> reproducible; NADA se reescribe en el original.
+> NOTA DE CONSOLIDACIÓN (actualizada 2026-12-02; original 2026-11-23): este documento se
+> preserva TAL COMO fue emitido en la sesión L. Sus erratas verificables — E1 (§3.3
+> distribución del barrido v3), E2 (§3.3 alcance por sobre), E3 (§3.2 longitud de la
+> preimagen 10d6a2c5: 109, no 100), E4 (colisión de IDs N60–N63 → renumerados N76–N79 en
+> el libro mayor; leer las citas «N60/N61/N62/N63» de §1/§3/§6/§7/§9 con el mapa de E4) y
+> E5 (H3_INFORME.md citaba «N64», colisión con la sesión F; H3 registrada como N80) — se
+> corrigen en `AUDITORIA_L_ERRATA.md` con evidencia reproducible; NADA se reescribe en el
+> original.
 
 ---
 
@@ -209,7 +213,7 @@ re-verificado.
 Ver `FASE32_HIPOTESIS.md` (documento completo) y `scripts/fase32_hipotesis1.py`.
 Resumen: **H1** (payload60 como dígitos del tablero estradal — evidencia alta)
 ejecutada → **NEGATIVA** (N60: decodificación = ruido; 18 AES = 0). **H2**
-(mapeo documental del acertijo final) ejecutada → **VERIFICADA** (los términos
+t(mapeo documental del acertijo final) ejecutada → **VERIFICADA** (los términos
 del acertijo cierran sobre el tablero VIC, el FEN de fase 3 y el WIF — el
 acertijo ES la clave del tablero, ya documentado por GSMG-CLEAN §5b).
 **H3** (2422 B sobre cuadrícula 14 con extracción prima) formulada, pendiente.
