@@ -4,9 +4,10 @@
 objetiva de `AUDITORIA_CRITICA.md` contra los datos subyacentes; corrección por
 documento + evidencia + commit; el texto original se conserva sin reescribir.**
 
-Resultado de la re-verificación: **4 erratas confirmadas** (E1–E4; E4 añadida en
-la consolidación del 2026-11-27), **3 positivos confirmados** (P1–P3) y ninguna
-afectación a las conclusiones de la auditoría (§7). Evidencia reproducible:
+Resultado de la re-verificación: **5 erratas confirmadas** (E1–E3; E4 añadida en
+la consolidación del 2026-11-27; E5 añadida el 2026-12-02), **3 positivos
+confirmados** (P1–P3) y ninguna afectación a las conclusiones de la auditoría
+(§7). Evidencia reproducible:
 `scripts/l_errata_evidence.py` → `resultados/L_ERRATA_EVIDENCIA.json` (E1–E3) y
 `resultados/L_ERRATA_E4_EVIDENCIA.json` (E4).
 
@@ -30,7 +31,7 @@ resumen en `resultados/k_sweep_v3_resumen.json`):
 | Stream (CFB/OFB/CTR) | 0 | — | — | — | 0 ✓ |
 | **Combinada (EVP+PBKDF2)** | **6.383** | **6.362** | **20** | **1** | **6.383 ✓** |
 
-**Corrección:** la frase mezcló el total de la batería EVP (6.129) con la
+**Corrección:** la frase mezló el total de la batería EVP (6.129) con la
 distribución combinada EVP+PBKDF2 (que suma 6.383). Lecturas correctas:
 - EVP solo: **6.129 = 6.109 pad-1 + 19 pad-2 + 1 pad-16**;
 - distribución completa: **6.383 = 6.362 pad-1 + 20 pad-2 + 1 pad-16**
@@ -98,6 +99,26 @@ conteo verificado antes del daño (51 filas, duplicados N60–N63, rango N17–N
 
 ---
 
+## E5 — Colisión de ID «N64» en H3_INFORME.md §6 (añadida 2026-12-02)
+
+**Defecto:** `docs/H3_INFORME.md` §6 registra la negativa de H3 (extracción prima
+del plaintext de fase 3.2 en cuadrícula 14×173, 16 variantes, 0 coincidencias
+exactas/parciales contra payload60/dbbi/faed) como «entrada **N64** para el
+ledger local». Pero N64 ya estaba ocupado por la fila FH de la sesión F
+(2026-11-22, matriz 11×11 con pares del payload60 reinsertados) — la misma clase
+de colisión que E4, detectada al re-verificar la serie N completa.
+
+**Corrección:** la negativa de H3 se registra como **N80** (primer ID libre tras
+N76–N79) en `negativos/PRUEBAS_NEGATIVAS.csv` (52 filas, N17–N80, sin
+duplicados). El texto de H3_INFORME.md se preserva; su cita «N64» se lee con
+este mapa, igual que en E4.
+
+**Evidencia:** verificación estructural del libro mayor (conteo, unicidad,
+pertenencia de N80, familia y evidencia de H3 en la fila); reproducible con el
+snippet de §Reproducción actualizado.
+
+---
+
 ## Positivos confirmados (lo que la auditoría L tiene correcto)
 
 - **P1:** `sha256("anstoo") = 21ef053324184a4d…` ✓ (re-computado).
@@ -112,8 +133,9 @@ conteo verificado antes del daño (51 filas, duplicados N60–N63, rango N17–N
 
 ## Impacto en las conclusiones
 
-**Ninguno.** Las tres erratas son de anotación (transcripción de totales y una
-longitud); no tocan eslabones, contraseñas, hashes ni clasificaciones de la §2/§7.
+**Ninguno.** Las cinco erratas son de anotación (transcripción de totales, una
+longitud y colisiones de IDs en citas); no tocan eslabones, contraseñas, hashes
+ni clasificaciones de la §2/§7.
 El estado consolidado de la auditoría L queda como fue emitido, con estas
 correcciones anexadas. La regla «una errata se corrige con documento + evidencia +
 commit, jamás reescribiendo» queda aplicada y documentada.
@@ -122,14 +144,14 @@ commit, jamás reescribiendo» queda aplicada y documentada.
 
 ```bash
 python3 scripts/l_errata_evidence.py     # E1/E2/E3 CONFIRMADA + P1/P2/P3 OK
-# E4: verificación estructural del libro mayor (51 filas, N17–N79, sin duplicados)
+# E4/E5: verificación estructural del libro mayor (52 filas, N17–N80, sin duplicados)
 python3 - <<'EOF'
 import csv
 from collections import Counter
 rows = list(csv.reader(open('negativos/PRUEBAS_NEGATIVAS.csv', encoding='utf-8')))
 ids = [r[0] for r in rows[1:]]
-assert len(ids) == 51 and not [k for k, v in Counter(ids).items() if v > 1]
-assert {'N76', 'N77', 'N78', 'N79'} <= set(ids)
+assert len(ids) == 52 and not [k for k, v in Counter(ids).items() if v > 1]
+assert {'N76', 'N77', 'N78', 'N79', 'N80'} <= set(ids)
 print('OK')
 EOF
 ```

@@ -213,7 +213,7 @@ re-verificado.
 Ver `FASE32_HIPOTESIS.md` (documento completo) y `scripts/fase32_hipotesis1.py`.
 Resumen: **H1** (payload60 como dígitos del tablero estradal — evidencia alta)
 ejecutada → **NEGATIVA** (N60: decodificación = ruido; 18 AES = 0). **H2**
-t(mapeo documental del acertijo final) ejecutada → **VERIFICADA** (los términos
+(mapeo documental del acertijo final) ejecutada → **VERIFICADA** (los términos
 del acertijo cierran sobre el tablero VIC, el FEN de fase 3 y el WIF — el
 acertijo ES la clave del tablero, ya documentado por GSMG-CLEAN §5b).
 **H3** (2422 B sobre cuadrícula 14 con extracción prima) formulada, pendiente.
