@@ -46,10 +46,12 @@ REPRODUCIBILITY.md   — entorno, hashes de artefactos, cómo re-ejecutar
 SOURCES.md           — fuentes upstream, procedencia y licencias
 SECURITY.md          — política de seguridad y límites declarados
 docs/                — documentos maestros: ESTADO_GSMG, HALLAZGOS, auditorías (K/L),
-                       hipótesis, erratas y correcciones
+                       hipótesis, erratas y correcciones, handoffs de insumos
 sesiones/            — informes de sesión B–L (diario de investigación)
-negativos/           — libro mayor de pruebas negativas (N01–N63)
-datos/               — materiales del puzzle en forma textual verificable (hex/texto)
+negativos/           — libro mayor de pruebas negativas (N17–N80; N01–N16 en el ledger
+                       previo, N67–N75 en el ledger propio de sesión H)
+datos/               — materiales del puzzle en forma textual verificable (hex/texto/Base64;
+                       13 insumos anclados por scripts/verifica_hashes.py)
 scripts/            — scripts reproducibles (verificación, auditoría, hipótesis)
 resultados/         — JSON de resultados clave
 indice/              — índice del corpus local completo (anclajes SHA-256)
@@ -68,9 +70,9 @@ local de cada artefacto).
 ## 5. Reproducción rápida
 
 ```bash
-python3 scripts/verifica_hashes.py        # hashes de artefactos embebidos (hex)
+python3 scripts/verifica_hashes.py        # hashes anclados de datos/ + libro mayor
 python3 scripts/l_errata_evidence.py      # evidencia de la errata de la auditoría L
-python3 scripts/fase32_h3.py               # ejecución de la hipótesis H3 (14 variantes)
+python3 scripts/fase32_h3.py               # ejecución de la hipótesis H3 (16 variantes)
 ```
 
 Detalles y dependencias: `REPRODUCIBILITY.md`.
